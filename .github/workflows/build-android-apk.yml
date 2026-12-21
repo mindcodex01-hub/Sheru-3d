@@ -1,0 +1,68 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies and build web app
+        run: |
+          npm install
+          npm run build
+
+      - name: Install Capacitor and scaffold Android project
+        run: |
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android || true
+          npx cap sync android
+
+      - name: Lock Android orientation to landscape
+        run: |
+          node --input-type=module -e "
+            import fs from 'node:fs';
+            const p = 'android/app/src/main/AndroidManifest.xml';
+            if (fs.existsSync(p)) {
+              let xml = fs.readFileSync(p, 'utf8');
+              if (!xml.includes('android:screenOrientation')) {
+                xml = xml.replace('<activity', '<activity android:screenOrientation=\"sensorLandscape\"');
+                fs.writeFileSync(p, xml, 'utf8');
+              }
+            }
+          "
+
+      - name: Build Debug APK with Gradle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Copy APK to src/SheruBhai3D.apk
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk src/SheruBhai3D.apk
+
+      - name: Upload downloadable Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SheruBhai3D-Android-APK
+          path: src/SheruBhai3D.apk

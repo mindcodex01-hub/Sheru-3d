@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "state": {
+    "cash": 15000,
+    "unlimitedMoney": false,
+    "companyBalance": 2400,
+    "dayCount": 1,
+    "cycleSeconds": 120,
+    "activeCharacter": "sheru",
+    "outfitId": "royal_white_gold",
+    "shadesId": "gold_aviator",
+    "shoeColor": "#d4af37",
+    "tigerenOutfitId": "cyber_street",
+    "ownedCars": [
+      "mclaren_720s_gold",
+      "rolls_royce_dawn_gold",
+      "mercedes_gwagon_gold",
+      "porsche_911_gt3rs",
+      "maruti_swift",
+      "mahindra_thar"
+    ],
+    "ownedBikes": [
+      "suzuki_hayabusa",
+      "hero_honda_splendor",
+      "bajaj_pulsar_ns200",
+      "royal_enfield_classic"
+    ],
+    "ownedHelis": [
+      "heli_royal_gold"
+    ],
+    "ownedGuns": [0, 2],
+    "activeGunSlots": [0, 2],
+    "backpackGuns": [],
+    "vehicleCustom": {},
+    "settings": {
+      "graphics": "high",
+      "timePreset": "day",
+      "autoCycleTime": true,
+      "sfxVolume": 0.72,
+      "musicVolume": 0.4,
+      "sensitivity": 1,
+      "muted": false
+    },
+    "score": 0,
+    "lastPos": {
+      "x": 0,
+      "y": 0,
+      "z": 12,
+      "yaw": 3.141592653589793
+    }
+  },
+  "company": {
+    "name": "Ghop Ghop International",
+    "floors": 3,
+    "npcCount": 30,
+    "revenuePerTick": 150,
+    "tickSeconds": 6,
+    "pendingBalance": 2400
+  },
+  "bankLedger": [
+    {
+      "id": "tx_init_2",
+      "label": "Ghop Ghop Intl Pending Dividend",
+      "amount": 2400,
+      "category": "payout",
+      "at": "2026-12-21T10:33:00.000Z"
+    },
+    {
+      "id": "tx_init_1",
+      "label": "Sheru Estate Opening Balance",
+      "amount": 15000,
+      "category": "opening",
+      "at": "2026-12-21T10:32:50.205Z"
+    }
+  ],
+  "updatedAt": "2026-12-21T11:04:37.000Z"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sheru Bhai: Delhi Open World 3D",
+  "description": "Full 3D open-world Delhi life simulator featuring Sheru Bhai, Tigeren, luxury mansion, modern school, 50 cars, 20 bikes, flyable helicopters, 9-weapon radial wheel, dressing room, and smartphone customization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
