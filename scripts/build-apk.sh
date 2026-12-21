@@ -2,11 +2,11 @@
 set -euo pipefail
 
 echo "==> 1/5 Building web bundle (dist/)..."
-npm install
+npm install --no-audit --no-fund
 npm run build
 
-echo "==> 2/5 Installing Capacitor Android packages..."
-npm install @capacitor/core @capacitor/cli @capacitor/android
+echo "==> 2/5 Installing Capacitor 8 Android packages..."
+npm install --no-audit --no-fund @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
 
 echo "==> 3/5 Scaffolding and syncing Android project..."
 if [ ! -d "android" ]; then
@@ -21,7 +21,7 @@ const p = 'android/app/src/main/AndroidManifest.xml';
 if (fs.existsSync(p)) {
   let xml = fs.readFileSync(p, 'utf8');
   if (!xml.includes('android:screenOrientation')) {
-    xml = xml.replace('<activity', '<activity android:screenOrientation=\"sensorLandscape\"');
+    xml = xml.replace(/<activity(\s)/, '<activity android:screenOrientation=\"sensorLandscape\"\$1');
     fs.writeFileSync(p, xml, 'utf8');
   }
 }
@@ -30,8 +30,9 @@ if (fs.existsSync(p)) {
 echo "==> 5/5 Compiling real Android Debug APK via Gradle..."
 cd android
 chmod +x gradlew
-./gradlew assembleDebug
+./gradlew assembleDebug --no-daemon
 cd ..
 
+mkdir -p src
 cp android/app/build/outputs/apk/debug/app-debug.apk src/SheruBhai3D.apk
 echo "SUCCESS: APK created at src/SheruBhai3D.apk"
